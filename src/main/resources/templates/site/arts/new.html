@@ -43,9 +43,9 @@
             <datalist id="quality-suggestions"></datalist>
         </label>
         <label th:if="${deliveringWip == null}">Ordered date <input type="date" th:field="*{orderedDate}"></label>
-        <label th:if="${deliveringWip != null}">Ordered date <input type="date" th:value="${deliveringWip.orderedDate}" readonly></label>
+        <label th:if="${deliveringWip != null}">Ordered date <input type="date" th:value="${deliveringWip.orderedDate}"></label>
         <label th:if="${deliveringWip == null}">Paid date <input type="date" th:field="*{payedDate}"></label>
-        <label th:if="${deliveringWip != null}">Paid date <input type="date" th:value="${deliveringWip.payedDate}" readonly></label>
+        <label th:if="${deliveringWip != null}">Paid date <input type="date" th:value="${deliveringWip.payedDate}"></label>
         <div class="form-field">
             <label for="fileName">File or folder name *</label>
             <span class="file-name-control">
