@@ -37,9 +37,13 @@
                 <td th:text="${wip.payedDate ?: '-'}"></td>
                 <td th:text="${wip.deadlineDate ?: '-'}"></td>
                 <td th:text="${wip.price.currency + ' ' + wip.price.amount}"></td>
-                <td>
+                <td class="wip-actions">
                     <a class="button" th:href="@{/site/wips/{id}/edit(id=${wip.id})}">Edit</a>
                     <a class="button" th:href="@{/site/wips/{id}/deliver(id=${wip.id})}">Deliver</a>
+                    <form th:action="@{/site/wips/{id}/delete(id=${wip.id})}" method="post"
+                          onsubmit="return confirm('Delete this WIP?');">
+                        <button id="delete-wip-button" class="button" type="submit">Delete</button>
+                    </form>
                 </td>
             </tr>
             </tbody>

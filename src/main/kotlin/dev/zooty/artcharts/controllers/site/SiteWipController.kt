@@ -27,6 +27,7 @@ class SiteWipController(private val wipService: WipService) {
     companion object {
         private const val VIEW_WIP_FORM = "site/wips/new"
         private const val VIEW_ART_FORM = "site/arts/new"
+        private const val REDIRECT_WIP_FROM = "redirect:/site/wips"
     }
 
     @ModelAttribute("currencies")
@@ -76,7 +77,7 @@ class SiteWipController(private val wipService: WipService) {
         }
 
         redirectAttributes.addFlashAttribute("wipSaved", true)
-        return "redirect:/site/wips"
+        return REDIRECT_WIP_FROM
     }
 
     @GetMapping("/{id}/edit")
@@ -111,7 +112,13 @@ class SiteWipController(private val wipService: WipService) {
             return VIEW_WIP_FORM
         }
         wipService.update(id, update)
-        return "redirect:/site/wips"
+        return REDIRECT_WIP_FROM
+    }
+
+    @PostMapping("/{id}/delete")
+    fun deleteWip(@PathVariable id: Long): String {
+        wipService.deleteWip(id)
+        return REDIRECT_WIP_FROM
     }
 
     @GetMapping("/{id}/deliver")

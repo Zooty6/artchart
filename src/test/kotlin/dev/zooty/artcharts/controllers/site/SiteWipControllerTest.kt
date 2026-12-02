@@ -121,6 +121,7 @@ class SiteWipControllerTest {
             .andExpect(content().string(containsString("<td>USD 10.0</td>")))
             .andExpect(content().string(containsString("href=\"/site/wips/1/edit\"")))
             .andExpect(content().string(containsString("href=\"/site/wips/1/deliver\"")))
+            .andExpect(content().string(containsString("action=\"/site/wips/1/delete\"")))
     }
 
     @Test
@@ -134,6 +135,15 @@ class SiteWipControllerTest {
             .andReturn().response.contentAsString
 
         assertFalse(html.contains("class=\"overdue\""))
+    }
+
+    @Test
+    fun `delete wip redirects to wip list`() {
+        mockMvc.perform(post("/site/wips/42/delete"))
+            .andExpect(status().is3xxRedirection)
+            .andExpect(redirectedUrl("/site/wips"))
+
+        verify(wipService).deleteWip(42L)
     }
 
     @Test
