@@ -15,7 +15,6 @@ class ArtSearchService(private val artRepository: ArtRepository) {
         .split(Regex("\\s+"))
         .filter(String::isNotBlank)
         .map(ArtFilter::createFilter)
-        .fold(artRepository.findAllBy()) { arts, filter ->
-            arts.filter(filter::filter)
-        }.toList()
+        .fold(artRepository.findAllBy()) { arts, filter -> arts.filter(filter::filter) }
+        .toList()
 }

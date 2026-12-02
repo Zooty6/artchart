@@ -10,6 +10,7 @@ import jakarta.validation.Valid
 import org.springframework.http.HttpStatus
 import org.springframework.http.MediaType
 import org.springframework.http.ResponseEntity
+import org.springframework.web.bind.annotation.DeleteMapping
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.PostMapping
@@ -55,4 +56,10 @@ class WipController(val wipService: WipService) {
         @Valid @RequestPart("request") request: DeliverArtRequest,
         @RequestPart("file", required = false) files: List<MultipartFile>?
     ): Art = wipService.deliverArt(wipId, request, files.orEmpty())
+    
+    @DeleteMapping("/{id}")
+    fun deleteWip(@PathVariable("id") wipId: Long): ResponseEntity<Void> {
+        wipService.deleteWip(wipId)
+        return ResponseEntity.noContent().build()
+    }
 }

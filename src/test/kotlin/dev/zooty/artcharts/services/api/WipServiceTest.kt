@@ -108,6 +108,13 @@ class WipServiceTest {
     }
 
     @Test
+    fun `deletes wip by id`() {
+        service.deleteWip(42L)
+
+        verify(wipRepository).deleteById(42L)
+    }
+
+    @Test
     fun `delivery forwards inherited fields and files and removes wip`() {
         val wip = TestFixtures.wip(isNsfw = true)
         val art = TestFixtures.art()

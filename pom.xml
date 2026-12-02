@@ -6,22 +6,22 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.1.2</version>
+        <version>4.2.0</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     
     <groupId>dev.zooty</groupId>
     <artifactId>artcharts</artifactId>
-    <version>1.5.1</version>
+    <version>1.5.2</version>
     <name>artcharts</name>
     <description>artcharts</description>
     
     <properties>
         <java.version>25</java.version>
-        <spring-ai.version>2.0.3</spring-ai.version>
+        <spring-ai.version>2.1.0</spring-ai.version>
         <kotlin.version>2.4.21</kotlin.version>
         <htmx.version>4.0.2</htmx.version>
-        <springdoc.version>3.2.0</springdoc.version>
+        <springdoc.version>3.2.1</springdoc.version>
         <jfreechart.version>1.5.6</jfreechart.version>
         <jfreesvg.version>3.4.4</jfreesvg.version>
         <javacv.version>1.5.14</javacv.version>
@@ -193,7 +193,7 @@
         <dependency>
             <groupId>com.github.luben</groupId>
             <artifactId>zstd-jni</artifactId>
-            <version>1.5.7-25</version>
+            <version>1.6.0-1</version>
         </dependency>
         <dependency>
             <groupId>org.jgrapht</groupId>

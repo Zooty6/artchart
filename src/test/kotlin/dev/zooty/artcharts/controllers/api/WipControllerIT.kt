@@ -141,6 +141,14 @@ class WipControllerIT {
     }
 
     @Test
+    fun `delete endpoint removes persisted wip`() {
+        restTestClient.delete().uri("/api/wip/${wip.id}").exchange()
+            .expectStatus().isNoContent
+
+        assertFalse(wipRepository.existsById(wip.id))
+    }
+
+    @Test
     fun `multipart delivery forwards uploaded files`() {
         doAnswer { invocation ->
             val files = invocation.getArgument<List<MultipartFile>>(0)

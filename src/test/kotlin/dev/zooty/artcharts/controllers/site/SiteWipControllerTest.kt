@@ -112,7 +112,8 @@ class SiteWipControllerTest {
             .andExpect(status().isOk)
             .andExpect(view().name("site/wips/list"))
             .andExpect(content().string(containsString("<td>1</td>")))
-            .andExpect(content().string(containsString("<td>Artist</td>")))
+            .andExpect(content().string(containsString("<span>Artist</span>")))
+            .andExpect(content().string(containsString("href=\"/site/artists/edit?artistId=1\"")))
             .andExpect(content().string(containsString("<td>cat</td>")))
             .andExpect(content().string(containsString("<td>2024-01-01</td>")))
             .andExpect(content().string(containsString("<td>2024-01-02</td>")))
@@ -120,6 +121,7 @@ class SiteWipControllerTest {
             .andExpect(content().string(containsString("<td>USD 10.0</td>")))
             .andExpect(content().string(containsString("href=\"/site/wips/1/edit\"")))
             .andExpect(content().string(containsString("href=\"/site/wips/1/deliver\"")))
+            .andExpect(content().string(containsString("action=\"/site/wips/1/delete\"")))
     }
 
     @Test
@@ -129,10 +131,19 @@ class SiteWipControllerTest {
 
         val html = mockMvc.perform(get("/site/wips"))
             .andExpect(status().isOk)
-            .andExpect(content().string(containsString("<td>Artist</td>")))
+            .andExpect(content().string(containsString("<span>Artist</span>")))
             .andReturn().response.contentAsString
 
         assertFalse(html.contains("class=\"overdue\""))
+    }
+
+    @Test
+    fun `delete wip redirects to wip list`() {
+        mockMvc.perform(post("/site/wips/42/delete"))
+            .andExpect(status().is3xxRedirection)
+            .andExpect(redirectedUrl("/site/wips"))
+
+        verify(wipService).deleteWip(42L)
     }
 
     @Test
