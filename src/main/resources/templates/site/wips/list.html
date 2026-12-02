@@ -29,7 +29,9 @@
             <tbody>
             <tr th:each="wip : ${wips}" th:classappend="${#sets.contains(overdueWipIds, wip.id)} ? 'overdue'">
                 <td th:text="${wip.id}"></td>
-                <td th:text="${wip.artist.name}"></td>
+                <td><span th:text="${wip.artist.name}">Artist</span> 
+                    <a class="icon-link" th:href="@{/site/artists/edit(artistId=${wip.artist.id})}" aria-label="Edit artist" title="Edit artist">&#9998;</a>
+                </td>
                 <td th:text="${wip.species}"></td>
                 <td th:text="${wip.orderedDate ?: '-'}"></td>
                 <td th:text="${wip.payedDate ?: '-'}"></td>

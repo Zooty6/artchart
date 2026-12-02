@@ -112,7 +112,8 @@ class SiteWipControllerTest {
             .andExpect(status().isOk)
             .andExpect(view().name("site/wips/list"))
             .andExpect(content().string(containsString("<td>1</td>")))
-            .andExpect(content().string(containsString("<td>Artist</td>")))
+            .andExpect(content().string(containsString("<span>Artist</span>")))
+            .andExpect(content().string(containsString("href=\"/site/artists/edit?artistId=1\"")))
             .andExpect(content().string(containsString("<td>cat</td>")))
             .andExpect(content().string(containsString("<td>2024-01-01</td>")))
             .andExpect(content().string(containsString("<td>2024-01-02</td>")))
@@ -129,7 +130,7 @@ class SiteWipControllerTest {
 
         val html = mockMvc.perform(get("/site/wips"))
             .andExpect(status().isOk)
-            .andExpect(content().string(containsString("<td>Artist</td>")))
+            .andExpect(content().string(containsString("<span>Artist</span>")))
             .andReturn().response.contentAsString
 
         assertFalse(html.contains("class=\"overdue\""))
