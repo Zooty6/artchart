@@ -46,5 +46,10 @@ class WipService(
         wipRepository.delete(wip)
         return artCreationService.create(request.toCreateRequest(wip), files)
     }
+    
+    @Transactional
+    fun deleteWip(id: Long) {
+        wipRepository.deleteById(id)
+    }
 
 }

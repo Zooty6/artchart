@@ -71,16 +71,26 @@ a {
     background: var(--overdue);
 }
 
-.wip-table td:last-child {
+.wip-table .wip-actions {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
     white-space: nowrap;
 }
 
-.wip-table .button {
-    margin-top: 0;
+.wip-table .wip-actions form {
+    margin: 0;
 }
 
-.wip-table td a + a {
-    margin-left: .75rem;
+.wip-table .wip-actions .button {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    margin: 0;
+    font: inherit;
+    line-height: 1.2;
 }
 
 .navigation, .chart-navigation, .year-navigation {
@@ -502,14 +512,16 @@ button {
     padding-bottom: 1rem;
 }
 
-#delete-art-button {
+#delete-art-button,
+#delete-wip-button {
     color: var(--danger);
     background: transparent;
     border: 1px solid var(--danger);
     border-radius: .2rem;
 }
 
-#delete-art-button:hover {
+#delete-art-button:hover,
+#delete-wip-button:hover {
     color: var(--page);
     background: var(--danger);
 }
