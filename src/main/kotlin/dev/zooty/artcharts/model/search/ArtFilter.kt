@@ -8,7 +8,8 @@ sealed interface ArtFilter {
     companion object {
         fun createFilter(filterString: String): ArtFilter {
             val split = filterString.split(":")
-            require(split.size == 2) { "Invalid filter string: $filterString" }
+            require(split.size <= 2) { "Invalid filter string: $filterString" }
+            if (split.size == 1) return TagArtFilter(split[0])
             return when (split[0]) {
                 "tag" -> TagArtFilter(split[1])
                 "species" -> SpeciesArtFilter(split[1])

@@ -31,10 +31,14 @@ class ArtFilterTest {
             assertEquals(type, ArtFilter.createFilter("$name:value")::class)
         }
     }
+    
+    @Test
+    fun `test default tag filter`() {
+        assertEquals(TagArtFilter::class, ArtFilter.createFilter("aTagValue")::class)
+    }
 
     @Test
     fun `factory rejects malformed and unknown filters`() {
-        assertThrows(IllegalArgumentException::class.java) { ArtFilter.createFilter("tag") }
         assertThrows(IllegalArgumentException::class.java) { ArtFilter.createFilter("unknown:value") }
         assertThrows(IllegalArgumentException::class.java) { ArtFilter.createFilter("tag:one:two") }
     }

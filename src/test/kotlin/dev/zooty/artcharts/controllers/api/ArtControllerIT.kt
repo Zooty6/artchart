@@ -73,6 +73,21 @@ class ArtControllerIT {
     }
 
     @Test
+    fun `search endpoint filters persisted arts by default tag`() {
+        restTestClient.get()
+            .uri { builder ->
+                builder.path("/api/art/search")
+                    .queryParam("searchParams", "artist:fox cute")
+                    .build()
+            }
+            .exchange()
+            .expectStatus().isOk
+            .expectBody()
+            .jsonPath("$[0].id").isEqualTo(foxArt.id)
+            .jsonPath("$.length()").isEqualTo(1)
+    }
+
+    @Test
     fun `search endpoint evaluates persisted date and nsfw filters`() {
         restTestClient.get()
             .uri { builder ->
